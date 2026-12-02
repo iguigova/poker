@@ -1,10 +1,11 @@
 # poker
 
-A poker hand evaluator that turns a hand of 5 to 7 cards into one whole
-number. The better hand has the higher number and equal hands have the same
-one, so the winners of a showdown are the hands with the top score.
-https://iguigova.github.io/poker/ deals showdowns and checks every 5-card
-hand in the browser.
+A poker hand of 5 to 7 cards as one whole number, so the best hand is the
+highest: no sorting and no comparing. Equal hands get the same number, so
+the winners of a showdown are the hands with the top score.
+
+Live at [iguigova.github.io/poker](https://iguigova.github.io/poker/): it
+deals showdowns and checks all 2,598,960 five-card hands in your browser.
 
 ```js
 import { hand, score, describe, winners } from './src/poker.js';
@@ -69,13 +70,30 @@ higher category always outscores a lower one.
   in 2011 for a four-hour developer test: its source, test page, article
   and screenshot. The grid is its idea.
 
+## Use it
+
+`src/poker.js` has no dependencies: import it in Node or the browser, as in
+the example above.
+
+```sh
+npm test               # the reference, then the evaluator on every 5-card hand and 20,000 showdowns
+npm run every -- 6     # every 6-card hand against its best five
+npm run every -- 7     # every 7-card hand; about 13 minutes on 16 cores
+npm run original       # the same checks on the original
+```
+
 `npm test` checks the reference against the standard count of each category
 and of the 7,462 kinds of 5-card hand, then holds the evaluator to the
 reference on every 5-card hand, on 20,000 seeded showdowns of 6 cards and of
-7, and on the original page's cases. `npm run every -- 6` and
-`npm run every -- 7` check every 6- and 7-card hand; the 7-card run takes
-about 13 minutes on 16 cores. `npm run original` runs the same checks on the
-original.
+7, and on the original page's cases.
+
+## Edges
+
+- It ranks high hands only: there is no low or high-low split.
+- A card is a rank 2 to A and a suit D, H, C or S. There are no wild cards.
+- A hand holds 5 to 7 cards; `hand` refuses fewer or more.
+- It scores the cards dealt. It does not estimate who is likely to win
+  before the board is complete.
 
 ## What the checks find in the original
 
@@ -92,3 +110,7 @@ Two of its page's cases, T3 and T9, hand a player one card twice, which
 `hand` refuses. Its stress test deals from `createHand`, whose `ridx`
 (line 118) returns 1 to m-1, so it never deals a 2 or a diamond and can deal
 one card twice.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
